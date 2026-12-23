@@ -8,40 +8,52 @@ pub struct Profile {
     pub ssid: String,
 }
 
+pub struct SavedWifi {
+    pub uuid: String,
+    pub name: String,
+    pub active: bool,
+}
+
 pub struct Nmcli {
     pub program: PathBuf,
 }
 
 impl Nmcli {
-    /// Finds the one saved Wi-Fi profile with this name or UUID.
-    pub fn find_profile(&self, wanted: &str) -> Result<Profile, String> {
+    pub fn saved_wifis(&self) -> Result<Vec<SavedWifi>, String> {
         let list = self.query(&["-f", "UUID,TYPE,NAME", "connection", "show"])?;
-        let uuids: Vec<&str> = list
+        let active = self.active_uuids()?;
+        Ok(list
             .lines()
             .filter_map(|line| {
                 // NAME comes last because it may itself contain a colon.
                 let mut fields = line.splitn(3, ':');
                 let (uuid, kind, name) = (fields.next()?, fields.next()?, fields.next()?);
-                (kind == WIFI_TYPE && (uuid == wanted || name == wanted)).then_some(uuid)
+                (kind == WIFI_TYPE).then(|| SavedWifi {
+                    uuid: uuid.to_owned(),
+                    name: name.to_owned(),
+                    active: active.lines().any(|active| active == uuid),
+                })
             })
-            .collect();
-        match uuids[..] {
-            [] => Err(format!("no saved Wi-Fi profile is called \"{wanted}\"")),
-            [uuid] => Ok(Profile {
-                uuid: uuid.to_owned(),
-                ssid: self.query(&["-g", SSID_FIELD, "connection", "show", "uuid", uuid])?,
-            }),
-            _ => Err(format!(
-                "several profiles are called \"{wanted}\", use a UUID: {}",
-                uuids.join(", ")
-            )),
-        }
+            .collect())
+    }
+
+    pub fn profile(&self, uuid: &str) -> Result<Profile, String> {
+        Ok(Profile {
+            uuid: uuid.to_owned(),
+            ssid: self.query(&["-g", SSID_FIELD, "connection", "show", "uuid", uuid])?,
+        })
     }
 
     /// True while the profile is connected or connecting.
     pub fn is_active(&self, profile: &Profile) -> Result<bool, String> {
-        let active = self.query(&["-f", "UUID", "connection", "show", "--active"])?;
-        Ok(active.lines().any(|uuid| uuid == profile.uuid))
+        Ok(self
+            .active_uuids()?
+            .lines()
+            .any(|uuid| uuid == profile.uuid))
+    }
+
+    fn active_uuids(&self) -> Result<String, String> {
+        self.query(&["-f", "UUID", "connection", "show", "--active"])
     }
 
     pub fn is_in_range(&self, profile: &Profile) -> Result<bool, String> {

@@ -3,12 +3,13 @@ use std::os::unix::fs::symlink;
 use std::path::PathBuf;
 
 use crate::constants::{CHECK_INTERVAL, RETRY_INTERVAL};
+use crate::menu::choose;
 use crate::nmcli::{Nmcli, Profile};
 use crate::{check, step};
 
 const FAKE_NMCLI: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/testdata/nmcli");
-const SAVED: &str = "u-1:802-11-wireless:Home: attic\nu-2:802-11-wireless:Twin\n\
-                     u-3:802-11-wireless:Twin\nu-4:802-3-ethernet:Cable";
+const SAVED: &str = "u-1:802-11-wireless:Home: attic\nu-2:802-11-wireless:Cafe\n\
+                     u-4:802-3-ethernet:Cable";
 
 /// testdata/nmcli with its own answers; it records a connection attempt.
 struct Fake {
@@ -103,33 +104,24 @@ fn waits_longer_after_a_failure() {
 }
 
 #[test]
-fn finds_a_profile_by_name_or_uuid() {
-    let fake = Fake::new("find", "", "");
-    for wanted in ["Home: attic", "u-1"] {
-        let profile = fake.nmcli.find_profile(wanted).ok().unwrap();
-        assert_eq!((&*profile.uuid, &*profile.ssid), ("u-1", "Attic WiFi"));
-    }
+fn lists_only_saved_wifi_and_marks_the_active_one() {
+    let fake = Fake::new("saved", "u-4\nu-2", "");
+    let saved = fake.nmcli.saved_wifis().unwrap();
+    let seen: Vec<_> = saved
+        .iter()
+        .map(|wifi| (&*wifi.uuid, &*wifi.name, wifi.active))
+        .collect();
+    assert_eq!(seen, [("u-1", "Home: attic", false), ("u-2", "Cafe", true)]);
 }
 
 #[test]
-fn refuses_an_unknown_ambiguous_or_wired_profile() {
-    let fake = Fake::new("refuse", "", "");
-    let error = |wanted| fake.nmcli.find_profile(wanted).err().unwrap();
-    assert!(error("Nowhere").contains("no saved Wi-Fi profile"));
-    assert!(error("Cable").contains("no saved Wi-Fi profile"));
-    assert!(error("Twin").contains("u-2, u-3"));
-}
-
-#[test]
-fn says_when_nmcli_is_missing() {
-    let nmcli = Nmcli {
-        program: "/nonexistent/nmcli".into(),
-    };
-    assert!(
-        nmcli
-            .find_profile("Home")
-            .err()
-            .unwrap()
-            .contains("cannot run")
-    );
+fn asks_again_until_the_number_is_on_the_list() {
+    let fake = Fake::new("menu", "u-2", "");
+    let saved = fake.nmcli.saved_wifis().unwrap();
+    let mut output = Vec::new();
+    let chosen = choose(&saved, &b"0\n3\nhome\n 2 \n"[..], &mut output).unwrap();
+    assert_eq!(chosen.unwrap().uuid, "u-2");
+    let output = String::from_utf8(output).unwrap();
+    assert!(output.starts_with("  1. Home: attic\n  2. Cafe (connected now)\n"));
+    assert_eq!(output.matches("Keep which network? [1-2]").count(), 4);
 }

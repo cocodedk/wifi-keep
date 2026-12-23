@@ -12,4 +12,4 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 ```
 
-The tests use `testdata/nmcli`, a stand-in, so they never touch your real Wi-Fi.
+The tests use the stand-ins in `testdata/`, so they never touch your real Wi-Fi or services.
