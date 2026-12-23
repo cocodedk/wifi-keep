@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep Wi-Fi connected to profile %i
+
+[Service]
+ExecStart=%h/.cargo/bin/wifi-keep %i
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryDenyWriteExecute=yes
+
+[Install]
+WantedBy=default.target

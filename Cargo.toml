@@ -1,0 +1,10 @@
+[package]
+name = "wifi-keep"
+version = "0.1.0"
+edition = "2024"
+description = "Keeps a Linux machine connected to the Wi-Fi network you choose"
+repository = "https://github.com/cocodedk/wifi-keep"
+license-file = "LICENSE"
+
+[lints.rust]
+unsafe_code = "forbid"
