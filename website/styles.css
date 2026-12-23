@@ -1,0 +1,82 @@
+@font-face { font-family: Vazirmatn; font-weight: 400; font-display: swap; src: url(fonts/Vazirmatn-Regular.woff2) format("woff2"); }
+@font-face { font-family: Vazirmatn; font-weight: 700; font-display: swap; src: url(fonts/Vazirmatn-Bold.woff2) format("woff2"); }
+
+:root {
+  --paper: #f6efe0;
+  --paper-deep: #ece2cf;
+  --ink: #1d2130;
+  --muted: #4a4639;
+  --rule: #c8bca4;
+  --kept: #1d6b43;
+  --other: #a4500f;
+  --term-ink: #ece2cf;
+  --term-kept: #7fd1a0;
+  --wrap: 68rem;
+  --gutter: 20px;
+  --head: "Ibarra Real Nova", "Iowan Old Style", Georgia, serif;
+  --body: "Ysabeau Office", "Gill Sans", "Trebuchet MS", sans-serif;
+  --code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+[lang="fa"] { --head: Vazirmatn, Tahoma, sans-serif; --body: Vazirmatn, Tahoma, sans-serif; }
+
+/* The cocode.dk frame lines up with this column. */
+cocode-head, cocode-foot { --cocode-max: var(--wrap); --cocode-gutter: var(--gutter); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.1875rem/1.6 var(--body); }
+[lang="fa"] body { font-size: 1.0625rem; line-height: 2; }
+a { color: var(--kept); text-underline-offset: 0.2em; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--kept); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.12; margin: 0; text-wrap: balance; }
+[lang="fa"] :is(h1, h2, h3) { line-height: 1.5; }
+p { margin: 0 0 1rem; }
+code, pre { font-family: var(--code); direction: ltr; unicode-bidi: isolate; }
+code { font-size: 0.84em; }
+
+main { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+section { padding-block: 2.75rem; border-top: 1px solid var(--rule); }
+h2 { font-size: clamp(1.75rem, 5vw, 2.4rem); margin-bottom: 1rem; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 2.5rem 3rem; }
+h1 { font-size: clamp(2.5rem, 9vw, 4.4rem); letter-spacing: -0.015em; margin-bottom: 1.25rem; }
+[lang="fa"] h1 { font-size: clamp(1.9rem, 7vw, 3.1rem); letter-spacing: 0; }
+.lede { font-size: 1.15em; color: var(--muted); max-width: 33rem; margin-bottom: 1.5rem; }
+.name { white-space: nowrap; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.actions a { display: inline-flex; align-items: center; min-height: 48px; }
+button { min-height: 48px; padding: 0.4rem 1.4rem; border: 0; border-radius: 4px; background: var(--kept); color: #fff; font: 700 1em var(--body); cursor: pointer; }
+button:hover { background: var(--ink); }
+#copy-status { color: var(--muted); }
+
+pre { margin: 0 0 1.25rem; padding: 1.1rem 1.25rem; background: var(--ink); color: var(--term-ink); border-radius: 6px; overflow-x: auto; font-size: 0.875rem; line-height: 1.75; text-align: left; }
+.terminal { align-self: center; margin: 0; font-size: clamp(0.72rem, 3.1vw, 0.95rem); }
+.terminal b { color: var(--term-kept); font-weight: 400; }
+.terminal i { opacity: 0.68; font-style: normal; }
+
+/* One line through three moments: the ticks underneath are the checks, to scale. */
+.trace { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 1.75rem; }
+.trace svg { display: block; overflow: visible; width: 100%; height: auto; }
+[dir="rtl"] .trace svg { transform: scaleX(-1); }
+.trace .lane { stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.trace path { fill: none; stroke-width: 5; stroke-linecap: butt; stroke-linejoin: round; }
+.trace .kept { stroke: var(--kept); }
+.trace .other { stroke: var(--other); }
+.trace .tick { fill: var(--ink); }
+.trace h3 { font-size: 1.35rem; margin: 0.75rem 0 0.35rem; }
+.trace p { margin: 0; padding-inline-end: 1.5rem; }
+.key { color: var(--muted); max-width: 42rem; }
+
+.prose { max-width: 42rem; }
+.prose ul { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.6rem; }
+.license { color: var(--muted); padding-block: 0 2.5rem; margin: 0; }
+
+@media (min-width: 768px) {
+  .trace { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  section { padding-block: 3.5rem; }
+}
+@media (min-width: 1024px) {
+  .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 3rem; padding-block: 4rem 4.5rem; }
+  .split { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 3rem; }
+}
