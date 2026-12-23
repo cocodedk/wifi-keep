@@ -9,7 +9,11 @@ pub fn choose(
     mut output: impl Write,
 ) -> io::Result<Option<&SavedWifi>> {
     for (index, wifi) in saved.iter().enumerate() {
-        let mark = if wifi.active { " (connected now)" } else { "" };
+        let mark = match (wifi.active, wifi.in_range) {
+            (true, _) => " (connected now)",
+            (false, true) => "",
+            (false, false) => " (not in range)",
+        };
         writeln!(output, "{:>3}. {}{mark}", index + 1, wifi.name)?;
     }
     loop {

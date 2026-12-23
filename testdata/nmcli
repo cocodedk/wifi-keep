@@ -5,6 +5,7 @@ case "$*" in
   *'connection show --active') cat "$dir/active" ;;
   *'UUID,TYPE,NAME connection show') cat "$dir/saved" ;;
   *'connection show uuid u-1') echo 'Attic WiFi' ;;
+  *'connection show uuid u-2') echo 'Cafe WiFi' ;;
   *'wifi list') cat "$dir/visible" ;;
   *'connection up uuid u-1')
     touch "$dir/connected"

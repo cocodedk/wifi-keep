@@ -104,24 +104,30 @@ fn waits_longer_after_a_failure() {
 }
 
 #[test]
-fn lists_only_saved_wifi_and_marks_the_active_one() {
-    let fake = Fake::new("saved", "u-4\nu-2", "");
+fn lists_only_saved_wifi_with_those_in_range_first() {
+    let fake = Fake::new("saved", "u-4\nu-2", "Other\nCafe WiFi");
     let saved = fake.nmcli.saved_wifis().unwrap();
     let seen: Vec<_> = saved
         .iter()
-        .map(|wifi| (&*wifi.uuid, &*wifi.name, wifi.active))
+        .map(|wifi| (&*wifi.profile.uuid, &*wifi.name, wifi.active, wifi.in_range))
         .collect();
-    assert_eq!(seen, [("u-1", "Home: attic", false), ("u-2", "Cafe", true)]);
+    assert_eq!(
+        seen,
+        [
+            ("u-2", "Cafe", true, true),
+            ("u-1", "Home: attic", false, false)
+        ]
+    );
 }
 
 #[test]
 fn asks_again_until_the_number_is_on_the_list() {
-    let fake = Fake::new("menu", "u-2", "");
+    let fake = Fake::new("menu", "u-2", "Cafe WiFi");
     let saved = fake.nmcli.saved_wifis().unwrap();
     let mut output = Vec::new();
     let chosen = choose(&saved, &b"0\n3\nhome\n 2 \n"[..], &mut output).unwrap();
-    assert_eq!(chosen.unwrap().uuid, "u-2");
+    assert_eq!(chosen.unwrap().profile.uuid, "u-1");
     let output = String::from_utf8(output).unwrap();
-    assert!(output.starts_with("  1. Home: attic\n  2. Cafe (connected now)\n"));
+    assert!(output.starts_with("  1. Cafe (connected now)\n  2. Home: attic (not in range)\n"));
     assert_eq!(output.matches("Keep which network? [1-2]").count(), 4);
 }

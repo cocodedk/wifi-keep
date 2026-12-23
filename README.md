@@ -33,12 +33,13 @@ Run `wifi-keep` and type the number of the network you want to stay on:
 ```
 $ wifi-keep
   1. Home (connected now)
-  2. Office
+  2. Office (not in range)
 Keep which network? [1-2] 1
 Keeping you on Home.
 ```
 
 It works in the background from then on. Run `wifi-keep` again to choose another network.
+You can also choose one that is not in range: `wifi-keep` connects when you get there.
 
 - To pause it until you next log in: `systemctl --user stop wifi-keep`
 - To start it again: `systemctl --user start wifi-keep`

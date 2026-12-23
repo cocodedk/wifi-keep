@@ -9,9 +9,10 @@ pub struct Profile {
 }
 
 pub struct SavedWifi {
-    pub uuid: String,
     pub name: String,
+    pub profile: Profile,
     pub active: bool,
+    pub in_range: bool,
 }
 
 pub struct Nmcli {
@@ -19,22 +20,31 @@ pub struct Nmcli {
 }
 
 impl Nmcli {
+    /// The saved Wi-Fi networks, those in range first.
     pub fn saved_wifis(&self) -> Result<Vec<SavedWifi>, String> {
         let list = self.query(&["-f", "UUID,TYPE,NAME", "connection", "show"])?;
         let active = self.active_uuids()?;
-        Ok(list
+        let visible = self.visible_ssids()?;
+        let mut saved = list
             .lines()
             .filter_map(|line| {
                 // NAME comes last because it may itself contain a colon.
                 let mut fields = line.splitn(3, ':');
                 let (uuid, kind, name) = (fields.next()?, fields.next()?, fields.next()?);
-                (kind == WIFI_TYPE).then(|| SavedWifi {
-                    uuid: uuid.to_owned(),
+                (kind == WIFI_TYPE).then_some((uuid, name))
+            })
+            .map(|(uuid, name)| {
+                let profile = self.profile(uuid)?;
+                Ok(SavedWifi {
                     name: name.to_owned(),
                     active: active.lines().any(|active| active == uuid),
+                    in_range: visible.lines().any(|ssid| ssid == profile.ssid),
+                    profile,
                 })
             })
-            .collect())
+            .collect::<Result<Vec<_>, String>>()?;
+        saved.sort_by_key(|wifi| !wifi.in_range);
+        Ok(saved)
     }
 
     pub fn profile(&self, uuid: &str) -> Result<Profile, String> {
@@ -57,8 +67,14 @@ impl Nmcli {
     }
 
     pub fn is_in_range(&self, profile: &Profile) -> Result<bool, String> {
-        let visible = self.query(&["-f", "SSID", "device", "wifi", "list"])?;
-        Ok(visible.lines().any(|ssid| ssid == profile.ssid))
+        Ok(self
+            .visible_ssids()?
+            .lines()
+            .any(|ssid| ssid == profile.ssid))
+    }
+
+    fn visible_ssids(&self) -> Result<String, String> {
+        self.query(&["-f", "SSID", "device", "wifi", "list"])
     }
 
     pub fn connect(&self, profile: &Profile) -> Result<(), String> {

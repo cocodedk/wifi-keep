@@ -16,6 +16,7 @@ impl Home {
         fs::create_dir_all(&dir).unwrap();
         fs::write(dir.join("saved"), saved).unwrap();
         fs::write(dir.join("active"), "u-1").unwrap();
+        fs::write(dir.join("visible"), "Attic WiFi").unwrap();
         for program in ["nmcli", "systemctl"] {
             symlink(format!("{TESTDATA}/{program}"), dir.join(program)).unwrap();
         }
@@ -60,12 +61,21 @@ fn saves_the_choice_and_restarts_the_service() {
     );
     let output = home.wifi_keep(&[], "2\n");
     assert!(output.status.success());
-    assert!(String::from_utf8_lossy(&output.stdout).ends_with("Keeping you on Cafe.\n"));
+    assert!(
+        String::from_utf8_lossy(&output.stdout).ends_with("Waiting for Cafe to come in range.\n")
+    );
     assert_eq!(home.read(CHOICE_FILE).as_deref(), Some("u-2"));
     assert_eq!(
         home.read("systemctl-calls").as_deref(),
         Some("--user restart wifi-keep.service\n")
     );
+}
+
+#[test]
+fn confirms_a_choice_in_range() {
+    let home = Home::new("in-range", "u-1:802-11-wireless:Attic");
+    let output = home.wifi_keep(&[], "1\n");
+    assert!(String::from_utf8_lossy(&output.stdout).ends_with("Keeping you on Attic.\n"));
 }
 
 #[test]

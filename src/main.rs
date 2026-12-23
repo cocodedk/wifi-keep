@@ -44,9 +44,13 @@ fn choose(nmcli: &Nmcli) -> Result<(), String> {
     let chosen = menu::choose(&saved, io::stdin().lock(), io::stdout())
         .map_err(|error| error.to_string())?
         .ok_or("nothing chosen, nothing changed")?;
-    choice::save(&chosen.uuid)?;
+    choice::save(&chosen.profile.uuid)?;
     choice::restart_service()?;
-    println!("Keeping you on {}.", chosen.name);
+    if chosen.in_range {
+        println!("Keeping you on {}.", chosen.name);
+    } else {
+        println!("Waiting for {} to come in range.", chosen.name);
+    }
     Ok(())
 }
 
