@@ -6,8 +6,9 @@ network, `wifi-keep` brings it back as soon as your network is in range.
 ## How it works
 
 - Every 10 seconds it asks NetworkManager whether your chosen profile is connected.
-- If it is not, and the network is in range, it connects. After a failed attempt it waits 60 seconds.
+- If it is not, and the network is in range, it connects.
 - If the network is out of range, it leaves your current connection alone.
+- While your network is gone or refuses to connect, it tries only once a minute.
 
 ## Install
 

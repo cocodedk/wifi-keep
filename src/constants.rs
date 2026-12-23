@@ -9,7 +9,8 @@ pub const CONNECT_TIMEOUT: &str = "30";
 
 pub const CHECK_INTERVAL: Duration = Duration::from_secs(10);
 
-/// Longer than the check interval, so a broken router does not keep cutting off a working fallback.
+/// The pause while the network is out of range or refuses to connect. Longer than the check interval, to
+/// spare the Wi-Fi card and to keep a broken router from cutting off a working fallback again and again.
 pub const RETRY_INTERVAL: Duration = Duration::from_secs(60);
 
 pub const EXIT_USAGE: u8 = 2;

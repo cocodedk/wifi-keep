@@ -38,8 +38,8 @@ fn keep(nmcli: &Nmcli, profile: &Profile) -> ! {
 /// Checks once, logs the result if it changed, and returns how long to wait before the next check.
 fn step(nmcli: &Nmcli, profile: &Profile, last: &mut String) -> Duration {
     let (message, pause) = match check(nmcli, profile) {
-        Ok(message) => (message.to_owned(), CHECK_INTERVAL),
-        Err(error) => (error, RETRY_INTERVAL),
+        Ok(()) => ("connected".to_owned(), CHECK_INTERVAL),
+        Err(reason) => (reason, RETRY_INTERVAL),
     };
     if message != *last {
         println!("{}: {message}", profile.ssid);
@@ -50,13 +50,12 @@ fn step(nmcli: &Nmcli, profile: &Profile, last: &mut String) -> Duration {
 
 /// Connects when the network is in range but not in use. A network out of range is left alone,
 /// because asking for it can drop the connection that works now.
-fn check(nmcli: &Nmcli, profile: &Profile) -> Result<&'static str, String> {
+fn check(nmcli: &Nmcli, profile: &Profile) -> Result<(), String> {
     if nmcli.is_active(profile)? {
-        return Ok("connected");
+        return Ok(());
     }
     if !nmcli.is_in_range(profile)? {
-        return Ok("out of range");
+        return Err("out of range".to_owned());
     }
-    nmcli.connect(profile)?;
-    Ok("connected")
+    nmcli.connect(profile)
 }

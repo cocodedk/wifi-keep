@@ -31,7 +31,7 @@ impl Fake {
         }
     }
 
-    fn check(&self) -> Result<&'static str, String> {
+    fn check(&self) -> Result<(), String> {
         check(&self.nmcli, &home())
     }
 
@@ -56,21 +56,21 @@ impl Drop for Fake {
 #[test]
 fn leaves_an_active_connection_alone() {
     let fake = Fake::new("active", "u-9\nu-1", "Attic WiFi");
-    assert_eq!(fake.check(), Ok("connected"));
+    assert_eq!(fake.check(), Ok(()));
     assert!(!fake.tried_to_connect());
 }
 
 #[test]
 fn reconnects_when_in_range() {
     let fake = Fake::new("reconnect", "u-9", "Other\nAttic WiFi");
-    assert_eq!(fake.check(), Ok("connected"));
+    assert_eq!(fake.check(), Ok(()));
     assert!(fake.tried_to_connect());
 }
 
 #[test]
 fn keeps_the_fallback_when_out_of_range() {
     let fake = Fake::new("range", "u-9", "Other\nAttic WiFi 5G");
-    assert_eq!(fake.check(), Ok("out of range"));
+    assert_eq!(fake.check(), Err("out of range".into()));
     assert!(!fake.tried_to_connect());
 }
 
@@ -80,6 +80,14 @@ fn reports_a_failed_connection() {
     fs::write(fake.dir.join("broken"), "").unwrap();
     assert_eq!(fake.check(), Err("no address".into()));
     assert!(fake.tried_to_connect());
+}
+
+#[test]
+fn waits_longer_when_out_of_range() {
+    let fake = Fake::new("away", "", "Other");
+    let mut last = String::new();
+    assert_eq!(step(&fake.nmcli, &home(), &mut last), RETRY_INTERVAL);
+    assert_eq!(last, "out of range");
 }
 
 #[test]
