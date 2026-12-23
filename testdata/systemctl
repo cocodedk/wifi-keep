@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stand-in for systemctl: records its arguments beside the link it is called through.
+echo "$*" >> "$(dirname "$0")/systemctl-calls"
+[ ! -e "$(dirname "$0")/broken" ]
