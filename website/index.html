@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- SEO keywords:
+     primary:   keep Linux connected to Wi-Fi
+     secondary: auto reconnect Wi-Fi Linux, NetworkManager preferred network, stop Linux switching Wi-Fi
+     intent:    transactional
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep Linux connected to the Wi-Fi you chose | wifi-keep</title>
+<meta name="description" content="wifi-keep keeps Linux connected to the Wi-Fi network you choose. Pick it once from a list, and your laptop reconnects by itself when it is in range.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://wifi-keep.cocode.dk/">
+<link rel="alternate" hreflang="en" href="https://wifi-keep.cocode.dk/">
+<link rel="alternate" hreflang="fa" href="https://wifi-keep.cocode.dk/fa/">
+<link rel="alternate" hreflang="x-default" href="https://wifi-keep.cocode.dk/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="wifi-keep">
+<meta property="og:title" content="Keep Linux connected to the Wi-Fi you chose">
+<meta property="og:description" content="Pick a network once. wifi-keep brings your Linux laptop back to it whenever it is in range.">
+<meta property="og:url" content="https://wifi-keep.cocode.dk/">
+<meta property="og:image" content="https://wifi-keep.cocode.dk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="wifi-keep: a line leaves your network when it drops and returns when the network is back.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keep Linux connected to the Wi-Fi you chose">
+<meta name="twitter:description" content="Pick a network once. wifi-keep brings your Linux laptop back to it whenever it is in range.">
+<meta name="twitter:image" content="https://wifi-keep.cocode.dk/og.png">
+<meta name="twitter:image:alt" content="wifi-keep: a line leaves your network when it drops and returns when the network is back.">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://brand.cocode.dk/v1.css">
+<script type="module" src="https://brand.cocode.dk/v1.js"></script>
+<script type="module" src="site.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "wifi-keep",
+  "description": "A small Rust program that keeps a Linux machine connected to the Wi-Fi network its owner chose, through NetworkManager.",
+  "url": "https://wifi-keep.cocode.dk/",
+  "downloadUrl": "https://github.com/cocodedk/wifi-keep",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Linux",
+  "inLanguage": "en",
+  "license": "https://github.com/cocodedk/wifi-keep/blob/main/LICENSE",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": {
+    "@type": "Person",
+    "name": "Babak Bandpey",
+    "url": "https://cocode.dk",
+    "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]
+  }
+}
+</script>
+</head>
+<body>
+<!-- The cocode.dk family frame. Without JavaScript its children show instead. -->
+<cocode-head project="wifi-keep" accent="#1d6b43" on-accent="#ffffff">
+  <a href="https://cocode.dk">cocode.dk</a>
+  <span class="on">EN</span>
+  <a href="fa/" hreflang="fa">FA</a>
+</cocode-head>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>Keep Linux connected to the Wi-Fi you chose</h1>
+      <p class="lede">Pick a network once. If the connection drops, or your laptop has joined another network, <span class="name">wifi-keep</span> brings it back as soon as yours is in range.</p>
+      <div class="actions">
+        <button type="button" id="copy-install" data-done="Copied. Paste it in a terminal." data-failed="Could not copy. Select the commands below.">Copy install commands</button>
+        <a href="https://github.com/cocodedk/wifi-keep">See the code on GitHub</a>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </div>
+<pre class="terminal" tabindex="0" aria-label="Example of the wifi-keep menu">$ wifi-keep
+  1. Home <b>(connected now)</b>
+  2. Library
+  3. Office <i>(not in range)</i>
+Keep which network? [1-3] 1
+Keeping you on Home.</pre>
+  </div>
+
+  <section id="how">
+    <h2>What happens when your network drops</h2>
+    <p class="key">The upper line is your network and the lower line is any other. Each tick is one check, drawn to scale.</p>
+    <ol class="trace">
+      <li>
+        <svg viewBox="0 0 300 110" aria-hidden="true">
+          <defs>
+            <pattern id="often" width="10" height="14" patternUnits="userSpaceOnUse"><rect class="tick" x="4" width="2" height="14"/></pattern>
+            <pattern id="rarely" width="60" height="14" patternUnits="userSpaceOnUse"><rect class="tick" x="29" width="2" height="14"/></pattern>
+          </defs>
+          <line class="lane" x2="300" y1="24" y2="24"/><line class="lane" x2="300" y1="68" y2="68"/>
+          <path class="kept" d="M0 24H300"/>
+          <rect y="92" width="300" height="14" fill="url(#often)"/>
+        </svg>
+        <h3>You are on your network</h3>
+        <p>wifi-keep checks every 10 seconds and changes nothing.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 300 110" aria-hidden="true">
+          <line class="lane" x2="300" y1="24" y2="24"/><line class="lane" x2="300" y1="68" y2="68"/>
+          <path class="other" d="M20 24L36 68H300"/><path class="kept" d="M-1 24H20"/>
+          <rect y="92" width="300" height="14" fill="url(#rarely)"/>
+        </svg>
+        <h3>It goes away</h3>
+        <p>Your laptop may join another saved network. wifi-keep leaves that alone and looks for yours once a minute.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 300 110" aria-hidden="true">
+          <line class="lane" x2="300" y1="24" y2="24"/><line class="lane" x2="300" y1="68" y2="68"/>
+          <path class="other" d="M-1 68H30L46 24"/><path class="kept" d="M46 24H300"/>
+          <rect x="30" y="92" width="270" height="14" fill="url(#often)"/>
+        </svg>
+        <h3>It comes back</h3>
+        <p>wifi-keep connects you to your network again, usually within a minute. You do nothing.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="install" class="split">
+    <h2>Install</h2>
+    <div class="prose">
+      <p>You need Linux with NetworkManager, <a href="https://rustup.rs">Rust</a> 1.85 or newer, and a Wi-Fi network you have already connected to once. Paste this in a terminal:</p>
+<pre id="install-commands" tabindex="0">git clone https://github.com/cocodedk/wifi-keep
+cd wifi-keep
+cargo install --locked --path .
+mkdir -p ~/.config/systemd/user
+cp systemd/wifi-keep.service ~/.config/systemd/user/
+systemctl --user enable wifi-keep.service</pre>
+      <p>The last command makes wifi-keep start each time you log in.</p>
+    </div>
+  </section>
+
+  <section id="use" class="split">
+    <h2>Use</h2>
+    <div class="prose">
+      <p>Run <code>wifi-keep</code>, type the number of the network you want, and press Enter. It then works in the background. Run it again to choose another network.</p>
+      <p>You can also choose a network that is not in range. wifi-keep connects when you get there.</p>
+      <p>To use a different network for a while, pause it first. It starts again at your next login, or when you run the second command:</p>
+<pre tabindex="0">systemctl --user stop wifi-keep
+systemctl --user start wifi-keep</pre>
+    </div>
+  </section>
+
+  <section id="safety" class="split">
+    <h2>What it can and cannot touch</h2>
+    <div class="prose">
+      <ul>
+        <li>It runs as your own user, never as root.</li>
+        <li>It never sees your Wi-Fi password. NetworkManager keeps that.</li>
+        <li>It opens no network connections of its own.</li>
+        <li>It is written in Rust with the standard library only, and unsafe code is forbidden.</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="license">License: <a href="https://github.com/cocodedk/wifi-keep/blob/main/LICENSE">MITNC-1.0</a>. © 2026 <a href="https://cocode.dk">Cocode</a>. Created by <a href="https://linkedin.com/in/babakbandpey">Babak Bandpey</a>.</p>
+</main>
+
+<cocode-foot repo="cocodedk/wifi-keep">
+  <a href="https://cocode.dk">cocode.dk</a>
+</cocode-foot>
+</body>
+</html>
