@@ -8,7 +8,8 @@ use crate::nmcli::{Nmcli, Profile};
 use crate::{check, step};
 
 const FAKE_NMCLI: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/testdata/nmcli");
-const SAVED: &str = "u-1:802-11-wireless:Home: attic\nu-2:802-11-wireless:Cafe\n\
+const NO_ADDRESS: &str = "nmcli failed (exit status: 4): no address";
+const SAVED: &str = "u-1:802-11-wireless:Home: attic\nu-2:802-11-wireless:\u{1b}Cafe\n\
                      u-4:802-3-ethernet:Cable";
 
 /// testdata/nmcli with its own answers; it records a connection attempt.
@@ -79,7 +80,7 @@ fn keeps_the_fallback_when_out_of_range() {
 fn reports_a_failed_connection() {
     let fake = Fake::new("failed", "", "Attic WiFi");
     fs::write(fake.dir.join("broken"), "").unwrap();
-    assert_eq!(fake.check(), Err("no address".into()));
+    assert_eq!(fake.check(), Err(NO_ADDRESS.into()));
     assert!(fake.tried_to_connect());
 }
 
@@ -97,7 +98,7 @@ fn waits_longer_after_a_failure() {
     fs::write(fake.dir.join("broken"), "").unwrap();
     let mut last = String::new();
     assert_eq!(step(&fake.nmcli, &home(), &mut last), RETRY_INTERVAL);
-    assert_eq!(last, "no address");
+    assert_eq!(last, NO_ADDRESS);
     fs::remove_file(fake.dir.join("broken")).unwrap();
     assert_eq!(step(&fake.nmcli, &home(), &mut last), CHECK_INTERVAL);
     assert_eq!(last, "connected");

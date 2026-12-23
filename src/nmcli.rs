@@ -36,7 +36,8 @@ impl Nmcli {
             .map(|(uuid, name)| {
                 let profile = self.profile(uuid)?;
                 Ok(SavedWifi {
-                    name: name.to_owned(),
+                    // The name can come from a stranger's router, and it goes to the terminal.
+                    name: name.replace(char::is_control, ""),
                     active: active.lines().any(|active| active == uuid),
                     in_range: visible.lines().any(|ssid| ssid == profile.ssid),
                     profile,
@@ -101,7 +102,12 @@ impl Nmcli {
             .output()
             .map_err(|error| format!("cannot run {}: {error}", self.program.display()))?;
         if !output.status.success() {
-            return Err(String::from_utf8_lossy(&output.stderr).trim().to_owned());
+            let reason = String::from_utf8_lossy(&output.stderr);
+            return Err(format!(
+                "nmcli failed ({}): {}",
+                output.status,
+                reason.trim()
+            ));
         }
         Ok(String::from_utf8_lossy(&output.stdout)
             .trim_end_matches('\n')
