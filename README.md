@@ -3,6 +3,11 @@
 Keeps a Linux laptop on the Wi-Fi network you choose. When the connection drops, or the laptop has moved to another
 network, `wifi-keep` brings it back as soon as your network is in range.
 
+## Website
+
+- [English](https://wifi-keep.cocode.dk/)
+- [فارسی (Persian)](https://wifi-keep.cocode.dk/fa/)
+
 ## How it works
 
 - Every 10 seconds it asks NetworkManager whether your chosen network is connected.

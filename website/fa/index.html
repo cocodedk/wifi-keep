@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- SEO keywords:
+     primary:   اتصال وای‌فای لینوکس
+     secondary: اتصال خودکار وای‌فای در لینوکس، NetworkManager، قطع شدن وای‌فای لینوکس
+     intent:    transactional
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتصال وای‌فای لینوکس به شبکهٔ دلخواه تو | wifi-keep</title>
+<meta name="description" content="wifi-keep لپ‌تاپ لینوکسی را روی وای‌فای دلخواهت نگه می‌دارد. یک بار از فهرست انتخابش کن؛ هر وقت در دسترس باشد، لپ‌تاپ خودش دوباره وصل می‌شود.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://wifi-keep.cocode.dk/fa/">
+<link rel="alternate" hreflang="en" href="https://wifi-keep.cocode.dk/">
+<link rel="alternate" hreflang="fa" href="https://wifi-keep.cocode.dk/fa/">
+<link rel="alternate" hreflang="x-default" href="https://wifi-keep.cocode.dk/">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="wifi-keep">
+<meta property="og:title" content="لینوکس را روی وای‌فای دلخواهت نگه دار">
+<meta property="og:description" content="یک بار شبکه را انتخاب کن. هر وقت در دسترس باشد، wifi-keep لپ‌تاپ لینوکسی‌ات را به آن برمی‌گرداند.">
+<meta property="og:url" content="https://wifi-keep.cocode.dk/fa/">
+<meta property="og:image" content="https://wifi-keep.cocode.dk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="wifi-keep: خطی که با قطع شدن شبکه از آن جدا می‌شود و با برگشتن شبکه به آن برمی‌گردد.">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="لینوکس را روی وای‌فای دلخواهت نگه دار">
+<meta name="twitter:description" content="یک بار شبکه را انتخاب کن. هر وقت در دسترس باشد، wifi-keep لپ‌تاپ لینوکسی‌ات را به آن برمی‌گرداند.">
+<meta name="twitter:image" content="https://wifi-keep.cocode.dk/og.png">
+<meta name="twitter:image:alt" content="wifi-keep: خطی که با قطع شدن شبکه از آن جدا می‌شود و با برگشتن شبکه به آن برمی‌گردد.">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="https://brand.cocode.dk/v1.css">
+<script type="module" src="https://brand.cocode.dk/v1.js"></script>
+<script type="module" src="../site.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "wifi-keep",
+  "description": "برنامهٔ کوچکی به زبان Rust که با کمک NetworkManager، لینوکس را روی وای‌فای انتخابی صاحبش نگه می‌دارد.",
+  "url": "https://wifi-keep.cocode.dk/fa/",
+  "downloadUrl": "https://github.com/cocodedk/wifi-keep",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Linux",
+  "inLanguage": "fa",
+  "license": "https://github.com/cocodedk/wifi-keep/blob/main/LICENSE",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": {
+    "@type": "Person",
+    "name": "Babak Bandpey",
+    "url": "https://cocode.dk",
+    "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]
+  }
+}
+</script>
+</head>
+<body>
+<!-- The cocode.dk family frame. Without JavaScript its children show instead. -->
+<cocode-head project="wifi-keep" accent="#1d6b43" on-accent="#ffffff">
+  <a href="https://cocode.dk">cocode.dk</a>
+  <a href="../" hreflang="en">EN</a>
+  <span class="on">FA</span>
+</cocode-head>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>لینوکس را روی وای‌فای دلخواهت نگه دار</h1>
+      <p class="lede">یک بار شبکه را انتخاب کن. اگر اتصال قطع شود یا لپ‌تاپ به شبکهٔ دیگری رفته باشد، همین که شبکهٔ تو در دسترس باشد، <span class="name">wifi-keep</span> آن را برمی‌گرداند.</p>
+      <div class="actions">
+        <button type="button" id="copy-install" data-done="کپی شد. در ترمینال بچسبان." data-failed="کپی نشد. دستورهای پایین را انتخاب کن.">کپی دستورهای نصب</button>
+        <a href="https://github.com/cocodedk/wifi-keep">دیدن کد در GitHub</a>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </div>
+<pre class="terminal" tabindex="0" aria-label="نمونهٔ منوی wifi-keep">$ wifi-keep
+  1. Home <b>(connected now)</b>
+  2. Library
+  3. Office <i>(not in range)</i>
+Keep which network? [1-3] 1
+Keeping you on Home.</pre>
+  </div>
+
+  <section id="how">
+    <h2>وقتی شبکه‌ات قطع می‌شود چه پیش می‌آید</h2>
+    <p class="key">خط بالا شبکهٔ توست و خط پایین هر شبکهٔ دیگر. هر خط کوچک یک بار بررسی است و فاصله‌ها به مقیاس کشیده شده‌اند.</p>
+    <ol class="trace">
+      <li>
+        <svg viewBox="0 0 300 110" aria-hidden="true">
+          <defs>
+            <pattern id="often" width="10" height="14" patternUnits="userSpaceOnUse"><rect class="tick" x="4" width="2" height="14"/></pattern>
+            <pattern id="rarely" width="60" height="14" patternUnits="userSpaceOnUse"><rect class="tick" x="29" width="2" height="14"/></pattern>
+          </defs>
+          <line class="lane" x2="300" y1="24" y2="24"/><line class="lane" x2="300" y1="68" y2="68"/>
+          <path class="kept" d="M0 24H300"/>
+          <rect y="92" width="300" height="14" fill="url(#often)"/>
+        </svg>
+        <h3>روی شبکهٔ خودت هستی</h3>
+        <p>wifi-keep هر ۱۰ ثانیه نگاه می‌کند و به چیزی دست نمی‌زند.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 300 110" aria-hidden="true">
+          <line class="lane" x2="300" y1="24" y2="24"/><line class="lane" x2="300" y1="68" y2="68"/>
+          <path class="other" d="M20 24L36 68H300"/><path class="kept" d="M-1 24H20"/>
+          <rect y="92" width="300" height="14" fill="url(#rarely)"/>
+        </svg>
+        <h3>شبکه می‌رود</h3>
+        <p>شاید لپ‌تاپ به شبکهٔ ذخیره‌شدهٔ دیگری وصل شود. wifi-keep به آن کاری ندارد و دقیقه‌ای یک بار دنبال شبکهٔ تو می‌گردد.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 300 110" aria-hidden="true">
+          <line class="lane" x2="300" y1="24" y2="24"/><line class="lane" x2="300" y1="68" y2="68"/>
+          <path class="other" d="M-1 68H30L46 24"/><path class="kept" d="M46 24H300"/>
+          <rect x="30" y="92" width="270" height="14" fill="url(#often)"/>
+        </svg>
+        <h3>شبکه برمی‌گردد</h3>
+        <p>wifi-keep دوباره به شبکهٔ خودت وصلت می‌کند، معمولاً در کمتر از یک دقیقه. لازم نیست کاری بکنی.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="install" class="split">
+    <h2>نصب</h2>
+    <div class="prose">
+      <p>لینوکس با NetworkManager، <a href="https://rustup.rs">Rust</a> نسخهٔ ۱٫۸۵ یا جدیدتر و یک وای‌فای که قبلاً یک بار به آن وصل شده‌ای لازم داری. این‌ها را در ترمینال بچسبان:</p>
+<pre id="install-commands" tabindex="0">git clone https://github.com/cocodedk/wifi-keep
+cd wifi-keep
+cargo install --locked --path .
+mkdir -p ~/.config/systemd/user
+cp systemd/wifi-keep.service ~/.config/systemd/user/
+systemctl --user enable wifi-keep.service</pre>
+      <p>با دستور آخر، wifi-keep هر بار که وارد سیستم می‌شوی خودش اجرا می‌شود.</p>
+    </div>
+  </section>
+
+  <section id="use" class="split">
+    <h2>استفاده</h2>
+    <div class="prose">
+      <p><code>wifi-keep</code> را اجرا کن، شمارهٔ شبکه‌ای را که می‌خواهی بنویس و Enter بزن. از آن به بعد در پس‌زمینه کار می‌کند. برای عوض کردن شبکه دوباره اجرایش کن.</p>
+      <p>می‌توانی شبکه‌ای را هم انتخاب کنی که الان در دسترس نیست. وقتی به آنجا برسی، wifi-keep وصل می‌شود.</p>
+      <p>اگر می‌خواهی مدتی از شبکهٔ دیگری استفاده کنی، اول متوقفش کن. با ورود بعدی به سیستم یا با دستور دوم دوباره شروع می‌کند:</p>
+<pre tabindex="0">systemctl --user stop wifi-keep
+systemctl --user start wifi-keep</pre>
+    </div>
+  </section>
+
+  <section id="safety" class="split">
+    <h2>به چه چیزهایی دسترسی دارد</h2>
+    <div class="prose">
+      <ul>
+        <li>با کاربر خودت اجرا می‌شود، نه با root.</li>
+        <li>رمز وای‌فای را هیچ‌وقت نمی‌بیند. رمز پیش NetworkManager می‌ماند.</li>
+        <li>خودش هیچ اتصال شبکه‌ای باز نمی‌کند.</li>
+        <li>با Rust و فقط با کتابخانهٔ استاندارد نوشته شده و کد unsafe در آن ممنوع است.</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="license">مجوز: <bdi><a href="https://github.com/cocodedk/wifi-keep/blob/main/LICENSE">MITNC-1.0</a></bdi>. © ۱۴۰۵ <bdi><a href="https://cocode.dk">Cocode</a></bdi>. ساختهٔ <a href="https://linkedin.com/in/babakbandpey">بابک بندپی</a>.</p>
+</main>
+
+<cocode-foot repo="cocodedk/wifi-keep">
+  <a href="https://cocode.dk">cocode.dk</a>
+</cocode-foot>
+</body>
+</html>
